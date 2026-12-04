@@ -64,7 +64,7 @@
       "/Users/alexandrecanet/.agents/skills/brain-ingest"
     ]
   },
-  "model": "opus[1m]",
+  "model": "fable",
   "disabledMcpjsonServers": [
     "claude.ai Canva",
     "claude.ai Gmail",
