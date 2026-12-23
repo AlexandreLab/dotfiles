@@ -9,9 +9,9 @@ A worktree is a second checkout of the same repository on its own branch, so two
 
 ## Pick the right tool
 
-- **A subagent's task:** give the Agent tool `isolation: "worktree"`. Claude Code creates and cleans up the checkout for you.
-- **This session, temporary:** use EnterWorktree, and ExitWorktree when done.
-- **A persistent worktree under the project's convention** (the user wants to come back to it, or run another session in it): create it by hand as below.
+- **A subagent's task, in Claude Code:** give the Agent tool `isolation: "worktree"`. Claude Code creates and cleans up the checkout for you.
+- **This session, temporary, in Claude Code:** use EnterWorktree, and ExitWorktree when done.
+- **Any other agent, or a persistent worktree under the project's convention** (the user wants to come back to it, or run another session in it): create it by hand as below.
 
 ## Where it goes
 

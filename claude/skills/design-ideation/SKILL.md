@@ -38,7 +38,7 @@ distinct.
 
 ### 1. Intake
 
-One `AskUserQuestion` covering only what the prompt did not already say: what is being designed,
+One round of questions (`AskUserQuestion` in Claude Code) covering only what the prompt did not already say: what is being designed,
 who it is for, hard constraints (platform, accessibility, existing brand), and whether brand docs
 exist. If `docs/brand.md`, `BRAND.md`, or `brand.md` exists, read it first and say you did.
 

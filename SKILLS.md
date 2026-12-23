@@ -5,6 +5,7 @@ This file is written for an AI agent (or a person) setting up Claude Code on a n
 ## How it fits together
 
 - `~/.claude/skills` is a symlink to `claude/skills/` in this repo (made by `install.sh`).
+- `~/.agents/skills` holds one link per skill, for Codex, Antigravity and Gemini CLI (made by `link-skills.sh`, which both install scripts run). It also links `~/.codex/AGENTS.md` to `agents-shared/AGENTS.md`. After adding a skill by hand, run `./link-skills.sh`. gstack is left out: it builds its own Codex version with `./setup --host codex`.
 - **Own skills** are stored in this repo as real folders under `claude/skills/`. They are not published anywhere else, so this repo is their only source. `.gitignore` allowlists them by name.
 - **Everything else** in `claude/skills/` is git-ignored and reinstalled by `install-skills.sh`: gstack, skills from GitHub, the SEO skill from npm.
 - **Plugins** (Supabase, Vercel, frontend-design and others) come from plugin marketplaces. `claude/settings.json` records which are enabled; `install-skills.sh` installs them.
