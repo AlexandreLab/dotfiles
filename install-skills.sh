@@ -69,6 +69,10 @@ need claude "install Claude Code first: https://claude.ai/install.sh" && {
   done
 }
 
+# 5. Share the skills with other agents (Codex, Antigravity), including any just installed.
+step "links for other agents"
+"$(dirname "${BASH_SOURCE[0]}")/link-skills.sh" || failed+=("link-skills")
+
 echo ""
 if [ ${#failed[@]} -eq 0 ]; then
   echo "Done. Start a new Claude Code session and check the skill list (see SKILLS.md, 'Check the result')."
