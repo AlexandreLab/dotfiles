@@ -87,6 +87,10 @@ if [ -d "$AGENTS_SRC" ]; then
 fi
 
 echo ""
+echo "→ Sharing skills and rules with other agents"
+"$DOTFILES_DIR/link-skills.sh"
+
+echo ""
 echo "Done. Verify with: ls -la ~/.claude/ && ls -la ~/agents-shared"
 echo "Next: ./install-skills.sh installs gstack, third-party skills and plugins (see SKILLS.md)."
 echo "Auto-sync log: ~/dotfiles/.sync.log"

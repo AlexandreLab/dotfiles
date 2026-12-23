@@ -174,6 +174,7 @@
     "vercel@claude-plugins-official": true,
     "watch@claude-video": true,
     "typesafe@typesafe-ai": true,
+    "claude-code-setup@anthropic-plugin-directory": true,
     "egm@egm": true
   },
   "extraKnownMarketplaces": {
@@ -220,6 +221,9 @@
       "effortLevel": "medium"
     },
     "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
       "effortLevel": "high"
     },
     "claude-opus-5-6": {

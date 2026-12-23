@@ -15,6 +15,7 @@ Load a skill when the task in front of you matches it, not on the chance that it
 - Stripe work (payments, subscriptions, webhooks): read `stripe-best-practices` first.
 - Architecture or trade-off decisions, and when the user asks for a 4-gate review: use `applying-engineering-standards`.
 - A new project that several agents will work on: run `multi-agent-setup`.
+- Any new project: run `creating-devcontainer` before installing dependencies (see "Dev container from the start" in AGENTS.md).
 
 ## Writing documents
 
@@ -25,6 +26,14 @@ Follow the em dash rule in AGENTS.md in everything you write, including messages
 Never put a command the owner must copy and run inside a table cell: the terminal renders it broken and it can't be copied cleanly. Give each command its own fenced code block under a numbered step, and keep tables for facts. Owner correction, 2026-11-15.
 
 When the user asks for copy to paste somewhere, hand over the finished text for every item: links filled in, no `[link]` placeholders, and no "(keep your existing list)" notes. Placeholders send the user back to do the assembly themselves, and an owner called that lazy.
+
+## Git state before acting
+
+Run `git fetch` before judging what is or isn't on `origin/main`, and check merged PRs too (`gh pr list --state merged --head <branch>`), not only open ones. Other sessions merge while you work: a stale `origin/main` once made a branch look unmerged and led to a duplicate PR for work already merged an hour earlier.
+
+## When a website blocks the browser
+
+If a site blocks automated browsing (Google's "unusual traffic" page, a CAPTCHA, a Cloudflare check, a sign-in wall), don't stop at "I was blocked" or fall back to a weaker source. Open a visible window on the blocked page (gstack browse: `$B handoff "<what to click>"`), ask the user to clear the check, then `$B resume` and carry on, slowly enough not to trip it again. Never solve the check yourself. On 2026-11-03 Google blocked headless searches after one query; the owner cleared it in a handoff window and asked for this to be the default from now on. A 403 from WebFetch counts as a block too. A research subagent can't hand off, so tell it to list blocked URLs in its report, then open them yourself the same session rather than asking the user to read them: on 2026-11-10 Sendcloud's help centre returned 403 to a subagent, and handing the articles back to the owner earned a correction.
 
 ## Hooks, not reminders
 
@@ -38,7 +47,7 @@ If a required behaviour is mechanical (formatting on edit, branch and push guard
 
 ## Learning from corrections
 
-When the user corrects something you did wrong, add a short lesson to that project's CLAUDE.md in the same turn, and tell the user in one line what you added. This is standing permission, and an exception to the AGENTS.md rule against editing CLAUDE.md unasked. Write the lesson as a rule with its reason, next to related rules, and update an existing entry rather than adding a near-duplicate. Lessons that apply to every project go in this file instead.
+When the user corrects something you did wrong, add a short lesson to that project's CLAUDE.md in the same turn, and tell the user in one line what you added. This is standing permission, and an exception to the AGENTS.md rule against editing CLAUDE.md unasked. Write the lesson as a rule with its reason, next to related rules, and update an existing entry rather than adding a near-duplicate. Lessons that apply to every project go in this file instead. Inside a dev container this file is read-only (see "Global files are read-only in a dev container" in AGENTS.md): give the lesson in the chat instead.
 
 ## Keeping cost down
 
@@ -60,7 +69,7 @@ AGENTS.md sets the ladder. In Claude Code, pass the alias as the Agent tool's `m
 | Integration and debugging across several files | `sonnet` |
 | Architecture, design decisions, review | `opus` |
 
-The Agent tool also takes `effort`. Pass the level from the AGENTS.md table when a task needs one other than the session's (a rote job at `low`, a hard review at `xhigh`). Use a herdr pane (`claude --model <alias> --effort <level>`) for the reasons in "Parallel agents, model and effort" in AGENTS.md, not for effort alone.
+The Agent tool also takes `effort`. Pass the level from the AGENTS.md table when a task needs one other than the session's (a rote job at `low`, a hard review at `xhigh`). Use an `hc` helper (`hc run --bg --name <name> claude --model <alias> --effort <level> "<task>"`) for the reasons in "Parallel agents, model and effort" in AGENTS.md, not for effort alone.
 
 ## Lessons
 

@@ -26,7 +26,7 @@ After the last task, review the whole branch once (`/code-review`, or a reviewer
 
 ## Choosing the model
 
-Use the cheapest model that can do the job well, passed as the Agent tool's `model`:
+Use the cheapest model that can do the job well. The names below are Claude's, passed as the Agent tool's `model`; in another tool, use the matching tier from `~/agents-shared/AGENTS.md`:
 
 | Task | Model |
 |---|---|
@@ -75,11 +75,11 @@ Don't rely on the implementer's self-review or its report alone for normal and r
 Tasks are sequential by default, because two agents editing one checkout will overwrite each other. You can run independent tasks at the same time when:
 
 - they touch disjoint files and neither depends on the other's output, and
-- each implementer runs with `isolation: "worktree"`, so it gets its own checkout and branch.
+- each implementer runs in its own worktree (`isolation: "worktree"` in Claude Code), so it gets its own checkout and branch.
 
 Launch them in one message, as background agents if you have other coordination to do. When they finish, merge each worktree branch back into the feature branch one at a time, run the tests after each merge, and resolve conflicts yourself. Review each task as usual.
 
-If the user has opted into multi-agent orchestration, the Workflow tool can run a large plan this way; otherwise use the Agent tool directly.
+If the user has opted into multi-agent orchestration, Claude Code's Workflow tool can run a large plan this way; otherwise start the subagents directly.
 
 ## What the subagent needs from you
 
