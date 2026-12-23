@@ -5,7 +5,7 @@ description: Use when executing a written multi-task implementation plan in this
 
 # Subagent-Driven Development
 
-You coordinate; subagents implement. Each task in the plan goes to a fresh subagent with exactly the context it needs, and you check the result before moving on. This keeps your own context free for coordination and stops one task's history from confusing the next.
+Hand a task to a fresh subagent when it benefits from its own context: a well-specified, separable task. Do trivial or tightly coupled tasks yourself, since each subagent adds cost and a briefing step. Give each subagent exactly the context it needs, and check the result before moving on. This keeps your own context free for coordination and stops one task's history from confusing the next.
 
 ## Before you start
 

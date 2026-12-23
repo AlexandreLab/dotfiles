@@ -8,6 +8,7 @@ claude/skills/*
 !claude/skills/brainstorming/
 !claude/skills/brand-story-architect/
 !claude/skills/business-coach/
+!claude/skills/creating-bot-workflow/
 !claude/skills/creating-devcontainer/
 !claude/skills/data-visualisation-expert/
 !claude/skills/design-critic-loop/

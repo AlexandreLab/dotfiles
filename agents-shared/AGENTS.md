@@ -89,8 +89,7 @@ If `uv` is not installed in the environment, surface that as a blocker rather th
 
 ## Engineering posture
 
-- **Be deliberate.** Do not rush. Speed that introduces debt or ambiguity is not speed.
-- **Verify everything.** Use inspection, documentation, logs, and reproducible tests. Never assume.
+- **Check before you state.** Confirm a claim about the code, data or a running system against the thing itself (inspection, documentation, logs, a reproducible test) before relying on it.
 - **Prefer explicit over clever.** Code should be obvious to a reader unfamiliar with its history.
 - **Fail loudly.** When valid interpretations would lead to materially different results, surface the ambiguity and ask rather than silently picking one. When the choice is minor or easy to undo, pick the sensible default and say which one you picked.
 
