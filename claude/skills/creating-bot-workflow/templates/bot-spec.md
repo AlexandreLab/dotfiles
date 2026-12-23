@@ -58,6 +58,8 @@
 | The agent has gone, or stopped without a result | | |
 | The agent is waiting on a prompt, or over time | | |
 | The agent could not start | | |
+| The run was cut short between the claim and the start | | |
+| The agent's sign-in is about to expire, or has expired | | |
 | The bot is paused, or its machine is off | | |
 | A follow-up arrives, or the draft goes stale, while it waits | | |
 | The way of telling people is what broke | | |
@@ -82,6 +84,7 @@
 ## Limits
 
 - At once: <n>. Per run: <n>. Time: <minutes>. Spend: <amount, or how it is bounded>
+- Each command: <seconds>. Retries of an outside step: <n>. Longest text the platform accepts: <n>
 - **Pause:** <how>
 - **Dry run:** <command>
 
@@ -90,6 +93,8 @@
 | Agent | CLI and version, or API | Model | Effort | Start arguments | Passed the trial on |
 |---|---|---|---|---|---|
 | | | | | | |
+
+**Sign-in:** expires <when, or how to find out>. Renewed by: <who, and the steps, including from another computer>
 
 ## Record
 
@@ -103,7 +108,7 @@
 | Normal item | | |
 | Broken draft | | |
 | Agent stopped half way | | |
-| Forbidden action refused by its settings | | |
+| Forbidden action refused by its settings, in every way of writing it | | |
 
 ## Later
 
