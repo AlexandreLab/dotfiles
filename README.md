@@ -6,7 +6,7 @@ Personal configuration for [Claude Code](https://claude.ai/code).
 
 ```
 claude/
-├── CLAUDE.md                      # Global rules applied to every project
+├── CLAUDE.md                      # Claude Code only; imports the shared rules in agents-shared/AGENTS.md
 ├── settings.json                  # Claude Code settings (plugins, hooks, effort level, status line)
 ├── tools/statusline.py            # Status line: model, effort, context %, 5h limit, folder, branch
 ├── workspace-efficiency-guide.md  # How to set up any workspace for low token usage
@@ -59,7 +59,7 @@ A new skill of your own also needs its name added to the allowlist in `.gitignor
 
 The same install steps above work for anyone with read access to this repo. They get:
 
-- Your global `CLAUDE.md` rules
+- Your global rules (`agents-shared/AGENTS.md`) and the Claude-only ones (`claude/CLAUDE.md`)
 - The own skills stored here, plus the third-party skills and plugins that `install-skills.sh` fetches
 - The shared `agents-shared/` playbooks that apply across every AI agent
 
