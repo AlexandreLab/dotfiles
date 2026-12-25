@@ -179,6 +179,30 @@ Jev, TypeSafe's System One model, turns text and application state into typed an
 
 ---
 
+## Spotting a job for an Orca bot (Dr Eggbot)
+
+Dr Eggbot is the user's Orca bot that designs new bots: one job each, the least access that job needs, and a container only for a bot that runs commands. It offers each bot as a card that only the user can accept, then locks the bot down. The user wants it offered when a task would suit a bot, and never started unasked. Owner request, 2026-12-26.
+
+**Offer it when the work will come round again without the user asking**, such as:
+- a check, report or summary on a schedule;
+- watching something that matters only when it changes: an inbox, a board, reviews, prices, a site;
+- a task the user has now asked for by hand more than once, in much the same form.
+
+**Don't offer it** for one-off work, for a job an existing bot does (`orca bot list` shows them: name that bot instead), for fixed rules that a plain script on a timer covers, or again for a job the user has declined this session. If you are a bot yourself, don't offer it in a scheduled run. When code must run the process and check an agent's work before it goes out, use the `creating-bot-workflow` skill instead, if it is installed.
+
+**How to offer:** finish the task first, then add one line that says what the bot would do and how often, and asks whether to pass it to Dr Eggbot.
+
+**On a yes**, hand over what you know, so the user doesn't explain it twice: the job and why, what it reads and changes, when it runs, where the result goes, what a good result looks like, and what the user has already decided. Leave out passwords and private details.
+
+```bash
+orca bot list   # shows Dr Eggbot's address, with "--on <server>" when it lives on another computer
+orca orchestration send --on <server> --to 'bot:Dr Eggbot' --type handoff --subject '<the job>' --body '<what you know>'
+```
+
+Then tell the user that its questions and the card will appear in Dr Eggbot's own chat. Where `orca` is not available, as in a dev container, give the user the same text to paste there.
+
+---
+
 ## Writing style (prose & content)
 
 Applies to all human-facing prose the agent writes: blog posts, social media posts, marketing copy, emails, newsletters, documentation, and READMEs. Not code identifiers.
