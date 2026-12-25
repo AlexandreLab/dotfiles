@@ -252,9 +252,8 @@ Name the person and what to bring them, in one line each:
 
 ## Output shape
 
-Use this for the diagnosis in step 3 to step 6. Keep it tight: at most three red-pen rewrites
-(the one with the biggest effect first) and at most three tests. If it runs past about 800
-words, cut the weakest item rather than shortening every item.
+Use this for the diagnosis in step 3 to step 6. Keep it tight: lead with the red-pen rewrites and tests
+that change the decision most, and cut the weakest item rather than shortening every item.
 
 ```markdown
 **What I think you're deciding:** ...

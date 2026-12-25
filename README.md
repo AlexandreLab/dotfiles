@@ -6,7 +6,7 @@ Personal configuration for [Claude Code](https://claude.ai/code).
 
 ```
 claude/
-├── CLAUDE.md                      # Global rules applied to every project
+├── CLAUDE.md                      # Claude Code only; imports the shared rules in agents-shared/AGENTS.md
 ├── settings.json                  # Claude Code settings (plugins, hooks, effort level, status line)
 ├── tools/statusline.py            # Status line: model, effort, context %, 5h limit, folder, branch
 ├── workspace-efficiency-guide.md  # How to set up any workspace for low token usage
@@ -20,6 +20,9 @@ claude/
 git clone https://github.com/AlexandreLab/dotfiles.git ~/dotfiles
 cd ~/dotfiles && ./install.sh && ./install-skills.sh
 ```
+
+On a second machine that should not auto-push, run `NO_SYNC_JOB=1 ./install.sh` to skip the daily
+launchd sync job.
 
 `install-skills.sh` installs gstack, skills from GitHub, the SEO skill and the Claude Code plugins.
 [SKILLS.md](SKILLS.md) lists every skill and plugin with its source, and is written so an agent can
@@ -56,7 +59,7 @@ A new skill of your own also needs its name added to the allowlist in `.gitignor
 
 The same install steps above work for anyone with read access to this repo. They get:
 
-- Your global `CLAUDE.md` rules
+- Your global rules (`agents-shared/AGENTS.md`) and the Claude-only ones (`claude/CLAUDE.md`)
 - The own skills stored here, plus the third-party skills and plugins that `install-skills.sh` fetches
 - The shared `agents-shared/` playbooks that apply across every AI agent
 

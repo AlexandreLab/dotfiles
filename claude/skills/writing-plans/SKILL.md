@@ -21,7 +21,7 @@ List every file to be created or changed, with one line on its responsibility or
 Break the work into small tasks, each one a change you could review and commit on its own. For each task give:
 
 - **Files:** exact paths, with line ranges when changing part of a large file.
-- **Test first:** the test to write, named and described precisely enough to write without guessing (its inputs, the behaviour it checks, the expected result). Include code only where the exact shape matters, such as an interface signature or a tricky fixture.
+- **Test first:** the test to write, named and described precisely enough to write without guessing (its inputs, the behaviour it checks, the expected result). For config, generated or visual work, say how the task is verified instead (see the TDD skill). Include code only where the exact shape matters, such as an interface signature or a tricky fixture.
 - **Change:** what to implement, in terms of behaviour and interfaces, plus any constraint or gotcha the reader would not spot.
 - **Verify:** the exact command, and what it should show before the change (the new test fails, and why) and after (it passes, plus any wider suite to run).
 - **Depends on:** earlier tasks this one needs, or "none". Mark tasks that can run in parallel, since independent tasks can go to separate subagents.
