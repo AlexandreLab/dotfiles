@@ -77,15 +77,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cp ~/.claude/settings.json ~/dotfiles/claude/settings.json && mkdir -p ~/dotfiles/claude/tools/hooks && cp -p ~/.claude/tools/hooks/*.sh ~/dotfiles/claude/tools/hooks/"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/alexandrecanet/.claude/skills/gstack/hosts/claude/hooks/timeline-stop-hook",
+            "command": "\"$HOME/.claude/skills/gstack/hosts/claude/hooks/timeline-stop-hook\"",
             "timeout": 5
           }
         ]
@@ -117,8 +109,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/alexandrecanet/.claude/skills/gstack/hosts/claude/hooks/question-preference-hook",
+            "command": "\"$HOME/.claude/skills/gstack/hosts/claude/hooks/question-preference-hook\"",
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/skills/gstack/hosts/claude/hooks/destructive-guard-hook\"",
+            "timeout": 10
           }
         ]
       }
@@ -129,7 +131,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash '/Users/alexandrecanet/.claude/hooks/herdr-agent-state.sh' session",
+            "command": "f=\"$HOME/.claude/hooks/herdr-agent-state.sh\"; [ ! -f \"$f\" ] || bash \"$f\" session",
             "timeout": 10
           }
         ]
@@ -141,7 +143,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/alexandrecanet/.claude/skills/gstack/hosts/claude/hooks/question-log-hook",
+            "command": "\"$HOME/.claude/skills/gstack/hosts/claude/hooks/question-log-hook\"",
             "timeout": 5
           }
         ]
@@ -151,7 +153,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/alexandrecanet/.claude/skills/gstack/hosts/claude/hooks/auq-error-fallback-hook",
+            "command": "\"$HOME/.claude/skills/gstack/hosts/claude/hooks/auq-error-fallback-hook\"",
             "timeout": 5
           }
         ]
@@ -166,6 +168,7 @@
   "enabledPlugins": {
     "context7@claude-plugins-official": false,
     "vercel-plugin@vercel-vercel-plugin": false,
+    "claude-mem@thedotmack": true,
     "supabase@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "vercel@claude-plugins-official": true,
@@ -185,6 +188,12 @@
       "source": {
         "source": "directory",
         "path": "/Users/alexandrecanet/.cache/plugins/github.com-vercel-vercel-plugin"
+      }
+    },
+    "thedotmack": {
+      "source": {
+        "source": "github",
+        "repo": "thedotmack/claude-mem"
       }
     },
     "claude-video": {
@@ -216,10 +225,14 @@
     },
     "claude-sonnet-5-5": {
       "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "high"
     }
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
   "agentPushNotifEnabled": true,
   "autoMode": {
     "allow": [
