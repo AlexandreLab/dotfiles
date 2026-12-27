@@ -119,7 +119,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/.claude/skills/gstack/hosts/claude/hooks/destructive-guard-hook\"",
+            "command": "f=\"$HOME/.claude/skills/gstack/hosts/claude/hooks/destructive-guard-hook\"; [ ! -x \"$f\" ] || \"$f\"",
             "timeout": 10
           }
         ]
