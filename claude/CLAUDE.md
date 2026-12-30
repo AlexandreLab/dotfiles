@@ -17,6 +17,13 @@ Load a skill when the task in front of you matches it, not on the chance that it
 - A new project that several agents will work on: run `multi-agent-setup`.
 - Any new project: run `creating-devcontainer` before installing dependencies (see "Dev container from the start" in AGENTS.md).
 
+## Mockups go to claude.ai artifacts
+
+Unless the user asks for another format, publish every mockup (page, screen, component, layout option) as a claude.ai artifact with the Artifact tool, and give the user the claude.ai link so they can open it in a browser. Don't hand over only a local HTML file, a screenshot, an inline chat visual or an `orca artifacts share` link. Update the same artifact when revising a mockup, so the link keeps working. Owner request, 2026-12-30.
+
+- Keep the artifact private; the user decides whether to share it.
+- If the Artifact tool is missing, say so rather than switching format silently. In Orca chats it depends on the "Claude Artifacts" setting on the computer that runs the chat, which takes effect at the next agent launch. Until it is on, save the mockup as a self-contained HTML file and give its path.
+
 ## When a website blocks the browser
 
 The rule is in AGENTS.md. In Claude Code, open the window with gstack browse: `$B handoff "<what to click>"`, ask the user to clear the check, then `$B resume`. A 403 from WebFetch counts as a block, and a subagent can't hand off.
